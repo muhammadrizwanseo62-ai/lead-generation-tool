@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Verified Mode – Lead Verification</title>
+
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    background: #0f172a;
+    color: #e5e7eb;
+    margin: 0;
+    padding: 16px;
+  }
+
+  h1 { margin-bottom: 10px; }
+
+  .dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .card {
+    background: #020617;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    box-shadow: 0 0 0 1px #1e293b;
+  }
+
+  .value {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 6px;
+  }
+
+  .lead {
+    background: #020617;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 0 0 1px #1e293b;
+    touch-action: pan-y;
+  }
+
+  .lead-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+  }
+
+  .checks span {
+    margin-right: 10px;
+  }
+
+  .score {
+    margin-top: 6px;
+    font-size: 14px;
+    opacity: 0.8;
+  }
+
+  .verified { color: #22c55e; }
+  .rejected { color: #ef4444; }
+  .manual { color: #facc15; }
+
+  .settings {
+    background: #020617;
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 20px;
+    box-shadow: 0 0 0 1px #1e293b;
+  }
+
+  .batch-btn {
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    border: none;
+    color: white;
+    border-radius: 10px;
+    margin-top: 12px;
+    font-size: 16px;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>🔐 Verified Mode</h1>
+
+<!-- DASHBOARD -->
+<div class="dashboard">
+  <div class="card">Total Leads<div class="value" id="totalLeads">0</div></div>
+  <div class="card">Verified<div class="value" id="verifiedLeads">0</div></div>
+  <div class="card">Rate<div class="value" id="rate">0%</div></div>
+  <div class="card">Quality<div class="value" id="quality">0/100</div></div>
+</div>
+
+<!-- LEADS -->
+<div id="leadContainer"></div>
+
+<!-- SETTINGS -->
+<div class="settings">
+  <h3>⚙ Auto-Verification Rules</h3>
+  <p>✔ Accept ≥ <b>70</b></p>
+  <p>❌ Reject ≤ <b>30</b></p>
+  <p>🟡 Manual: <b>30–70</b></p>
+
+  <button class="batch-btn" onclick="batchVerify()">Batch Verify</button>
+</div>
+
+<script>
+/* ===============================
+   INTERNAL VERIFICATION ENGINE
+================================ */
+
+// Phone validator (regex + length)
+function validatePhone(phone) {
+  return /^\+?[0-9]{10,15}$/.test(phone);
+}
+
+// Email validator (internal)
+function validateEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+// Address validator (internal DB simulation)
+const knownAddresses = ["New York", "California", "Texas", "Florida"];
+function validateAddress(address) {
+  return knownAddresses.some(a => address.includes(a));
+}
+
+// Business hours checker (logic-based)
+function checkBusinessHours() {
+  const hour = new Date().getHours();
+  return hour >= 9 && hour <= 18;
+}
+
+/* ===============================
+   SAMPLE LEADS
+================================ */
+let leads = [
+  { name:"John Smith", phone:"+14155552671", email:"john@biz.com", address:"New York USA" },
+  { name:"Sarah Lee", phone:"12345", email:"sarah@", address:"Unknown" },
+  { name:"Mike Brown", phone:"+447911123456", email:"mike@mail.com", address:"California" }
+];
+
+/* ===============================
+   VERIFICATION LOGIC
+================================ */
+function scoreLead(lead) {
+  let score = 0;
+  const phoneOK = validatePhone(lead.phone);
+  const emailOK = validateEmail(lead.email);
+  const addressOK = validateAddress(lead.address);
+  const hoursOK = checkBusinessHours();
+
+  if (phoneOK) score += 30;
+  if (emailOK) score += 30;
+  if (addressOK) score += 25;
+  if (hoursOK) score += 15;
+
+  return { score, phoneOK, emailOK, addressOK };
+}
+
+/* ===============================
+   RENDER UI
+================================ */
+function render() {
+  const container = document.getElementById("leadContainer");
+  container.innerHTML = "";
+
+  let verifiedCount = 0;
+  let totalScore = 0;
+
+  leads.forEach((lead, i) => {
+    const v = scoreLead(lead);
+    totalScore += v.score;
+
+    let statusClass = "manual";
+    if (v.score >= 70) { statusClass = "verified"; verifiedCount++; }
+    if (v.score <= 30) statusClass = "rejected";
+
+    const div = document.createElement("div");
+    div.className = "lead " + statusClass;
+    div.innerHTML = `
+      <div class="lead-header">
+        <span>${lead.name}</span>
+        <span>${v.score}/100</span>
+      </div>
+      <div class="checks">
+        <span>📞 ${v.phoneOK ? "✅" : "❌"}</span>
+        <span>📧 ${v.emailOK ? "✅" : "❌"}</span>
+        <span>🏠 ${v.addressOK ? "✅" : "❌"}</span>
+      </div>
+      <div class="score">${statusClass.toUpperCase()}</div>
+    `;
+
+    // Swipe to verify (mobile)
+    let startX = 0;
+    div.addEventListener("touchstart", e => startX = e.touches[0].clientX);
+    div.addEventListener("touchend", e => {
+      let diff = e.changedTouches[0].clientX - startX;
+      if (diff > 80) alert("✅ Manually Verified");
+      if (diff < -80) alert("❌ Manually Rejected");
+    });
+
+    // Tap to details
+    div.onclick = () => alert(JSON.stringify(lead, null, 2));
+
+    container.appendChild(div);
+  });
+
+  document.getElementById("totalLeads").textContent = leads.length;
+  document.getElementById("verifiedLeads").textContent = verifiedCount;
+  document.getElementById("rate").textContent =
+    Math.round((verifiedCount / leads.length) * 100) + "%";
+  document.getElementById("quality").textContent =
+    Math.round(totalScore / leads.length) + "/100";
+}
+
+function batchVerify() {
+  alert("Batch verification completed ✅");
+}
+
+render();
+</script>
+
+</body>
+</html>

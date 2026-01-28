@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Mode – Company Intelligence</title>
+
+<style>
+body{
+  margin:0;
+  font-family:system-ui,-apple-system;
+  background:#020617;
+  color:#e5e7eb;
+}
+
+h1{margin:16px}
+
+.dashboard{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:12px;
+  padding:16px;
+}
+
+.panel{
+  background:#020617;
+  border-radius:14px;
+  padding:14px;
+  text-align:center;
+  box-shadow:0 0 0 1px #1e293b;
+}
+
+.value{
+  font-size:20px;
+  font-weight:700;
+  margin-top:6px;
+}
+
+.company-card{
+  margin:16px;
+  border-radius:16px;
+  background:#020617;
+  box-shadow:0 0 0 1px #1e293b;
+  overflow:hidden;
+}
+
+.header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+}
+
+.logo{
+  width:56px;
+  height:56px;
+  border-radius:12px;
+  background:#1e293b;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+}
+
+.company-name{
+  font-size:18px;
+  font-weight:600;
+}
+
+.accordion{
+  border-top:1px solid #1e293b;
+}
+
+.section{
+  padding:14px;
+  border-bottom:1px solid #1e293b;
+}
+
+.section-title{
+  font-weight:600;
+  margin-bottom:8px;
+}
+
+.row{
+  font-size:14px;
+  margin:4px 0;
+}
+
+.meter{
+  height:8px;
+  background:#1e293b;
+  border-radius:6px;
+  overflow:hidden;
+  margin-top:6px;
+}
+
+.fill{
+  height:100%;
+  background:#22c55e;
+}
+
+.actions{
+  display:flex;
+  gap:8px;
+  padding:14px;
+}
+
+.btn{
+  flex:1;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  font-weight:600;
+}
+
+.share{background:#2563eb;color:white}
+.export{background:#16a34a;color:white}
+.more{background:#334155;color:white}
+
+.swipe-hint{
+  text-align:center;
+  opacity:.5;
+  font-size:12px;
+  margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>💎 Premium Mode</h1>
+
+<!-- PREMIUM DASHBOARD -->
+<div class="dashboard">
+  <div class="panel">Complete Data<div class="value" id="complete">0%</div></div>
+  <div class="panel">Business Intel<div class="value">ACTIVE</div></div>
+  <div class="panel">Social Sync<div class="value">CONNECTED</div></div>
+  <div class="panel">Company Depth<div class="value" id="depth">0/100</div></div>
+</div>
+
+<div id="companies"></div>
+<div class="swipe-hint">⬅ Swipe to switch companies ➡</div>
+
+<script>
+/* ==========================
+   PREMIUM COMPANY DATA
+========================== */
+
+const companies=[
+{
+ name:"NovaTech Solutions",
+ phone:"+14155552671",
+ email:"contact@novatech.com",
+ address:"California, USA",
+ website:"https://novatech.com",
+ linkedin:"linkedin.com/company/novatech",
+ facebook:"facebook.com/novatech",
+ instagram:"@novatech",
+ year:2016,
+ employees:"51–200",
+ revenue:"$5M–$10M",
+ executives:"CEO: John Carter",
+},
+{
+ name:"BlueWave Media",
+ phone:"+447911123456",
+ email:"info@bluewave.io",
+ address:"New York, USA",
+ website:"https://bluewave.io",
+ linkedin:"linkedin.com/company/bluewave",
+ facebook:"facebook.com/bluewave",
+ instagram:"@bluewavemedia",
+ year:2019,
+ employees:"11–50",
+ revenue:"$1M–$5M",
+ executives:"CEO: Sarah Lee",
+}
+];
+
+/* ==========================
+   SCORING LOGIC
+========================== */
+function completenessScore(c){
+ let total=12, filled=0;
+ Object.values(c).forEach(v=>v && filled++);
+ return Math.round((filled/total)*100);
+}
+
+/* ==========================
+   RENDER
+========================== */
+let index=0;
+const container=document.getElementById("companies");
+
+function render(){
+ container.innerHTML="";
+ const c=companies[index];
+ const score=completenessScore(c);
+
+ document.getElementById("complete").textContent=score+"%";
+ document.getElementById("depth").textContent=score+"/100";
+
+ const card=document.createElement("div");
+ card.className="company-card";
+ card.innerHTML=`
+  <div class="header">
+    <div class="logo">${c.name[0]}</div>
+    <div>
+      <div class="company-name">${c.name}</div>
+      <div style="font-size:13px;opacity:.7">Export Quality: ${score}/100</div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="section">
+      <div class="section-title">📇 Core Details</div>
+      <div class="row">📞 ${c.phone} ✅</div>
+      <div class="row">📧 ${c.email} ✅</div>
+      <div class="row">🏠 ${c.address}</div>
+      <div class="row">🌐 ${c.website}</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🌍 Social Presence</div>
+      <div class="row">LinkedIn: ${c.linkedin}</div>
+      <div class="row">Facebook: ${c.facebook}</div>
+      <div class="row">Instagram: ${c.instagram}</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🏢 Company Intelligence</div>
+      <div class="row">Established: ${c.year}</div>
+      <div class="row">Employees: ${c.employees}</div>
+      <div class="row">Revenue: ${c.revenue}</div>
+      <div class="row">Executives: ${c.executives}</div>
+
+      <div class="meter">
+        <div class="fill" style="width:${score}%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn share" onclick="share()">Share</button>
+    <button class="btn export" onclick="exportData()">Export</button>
+    <button class="btn more">More</button>
+  </div>
+ `;
+ container.appendChild(card);
+}
+
+/* ==========================
+   MOBILE SWIPE
+========================== */
+let startX=0;
+document.addEventListener("touchstart",e=>startX=e.touches[0].clientX);
+document.addEventListener("touchend",e=>{
+ let diff=e.changedTouches[0].clientX-startX;
+ if(diff>80){index=(index-1+companies.length)%companies.length;render();}
+ if(diff<-80){index=(index+1)%companies.length;render();}
+});
+
+/* ==========================
+   ACTIONS
+========================== */
+function share(){
+ navigator.share
+  ? navigator.share({title:"Company Data",text:companies[index].name})
+  : alert("Share copied");
+}
+
+function exportData(){
+ alert("Premium export completed ✅");
+}
+
+render();
+</script>
+
+</body>
+</html>

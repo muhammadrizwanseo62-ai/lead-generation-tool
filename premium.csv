@@ -1,0 +1,9 @@
+# PREMIUM COMPANY DATA TEMPLATE
+# Website must start with http:// or https://
+# Employees should be numeric or range (e.g. 50-100)
+# Revenue example: 100K-500K USD
+# Quality_Grade: A+, A, B, C
+# Data_Score range: 0–100
+Company_Name,Phone,Email,Full_Address,Website,LinkedIn,Facebook,Industry,Established,Employees,Revenue,Quality_Grade,Data_Score,Value_PKR
+TechNova Solutions,+14155559876,info@technova.com,500 Market St San Francisco CA,https://technova.com,https://linkedin.com/company/technova,https://facebook.com/technova,Software,2015,50-100,1M-5M USD,A+,94,15000
+GreenFarm Supplies,+16175551234,sales@greenfarm.com,120 Rural Rd Austin TX,https://greenfarm.com,https://linkedin.com/company/greenfarm,https://facebook.com/greenfarm,Agriculture,2010,20-50,500K-1M USD,A,88,9000

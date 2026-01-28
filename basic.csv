@@ -1,0 +1,6 @@
+# BASIC LEAD IMPORT TEMPLATE
+# Do not remove header row
+Name,Phone,City,Source,Collected_Date,Status,Price_Category
+Ali Khan,+923001234567,Lahore,Google Maps,2026-01-28,New,Low
+John Smith,+15551234567,Dallas,Facebook,2026-01-27,Contacted,Medium
+Sara Ahmed,+923331112233,Karachi,Instagram,2026-01-26,Qualified,High

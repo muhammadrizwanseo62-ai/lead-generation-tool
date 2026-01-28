@@ -1,0 +1,9 @@
+# VERIFIED LEAD IMPORT TEMPLATE
+# Phone must include country code
+# Email must be valid format
+# Verification_Score range: 0–100
+# Value_PKR must be numeric
+Name,Phone,Email,Address,City,Verification_Score,Status,Verified_Date,Value_PKR
+Usman Raza,+923451234567,usman@email.com,Model Town Block C,Lahore,85,Verified,2026-01-28,1500
+Michael Brown,+14155552671,michael@company.com,5th Ave,New York,92,Verified,2026-01-27,3000
+Ayesha Noor,+923007778889,ayesha@gmail.com,Gulshan-e-Iqbal,Karachi,78,Verified,2026-01-26,1200

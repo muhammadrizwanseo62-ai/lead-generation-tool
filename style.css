@@ -1,0 +1,271 @@
+/* =========================================================
+   ROOT VARIABLES & DESIGN TOKENS
+========================================================= */
+:root {
+  /* Typography */
+  --font-main: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, monospace;
+
+  /* Spacing Scale (auto-scaling) */
+  --space-1: clamp(4px, 0.5vw, 6px);
+  --space-2: clamp(8px, 1vw, 12px);
+  --space-3: clamp(12px, 1.5vw, 18px);
+  --space-4: clamp(16px, 2vw, 24px);
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  /* Glass Effect */
+  --glass-bg: rgba(255,255,255,0.08);
+  --glass-border: rgba(255,255,255,0.18);
+  --glass-blur: blur(14px);
+
+  /* Status Colors */
+  --success: #4caf50;
+  --warning: #ff9800;
+  --error: #ef5350;
+  --info: #29b6f6;
+
+  /* Text */
+  --text-main: #ffffff;
+  --text-muted: rgba(255,255,255,0.65);
+}
+
+/* =========================================================
+   THEME SYSTEM
+========================================================= */
+[data-theme="basic"] {
+  --accent-start: #2196f3;
+  --accent-end: #1976d2;
+}
+
+[data-theme="verified"] {
+  --accent-start: #4caf50;
+  --accent-end: #388e3c;
+}
+
+[data-theme="premium"] {
+  --accent-start: #ff9800;
+  --accent-end: #f57c00;
+}
+
+/* =========================================================
+   BASE LAYOUT
+========================================================= */
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  color: var(--text-main);
+  background:
+    linear-gradient(145deg, #020617, #020617),
+    linear-gradient(90deg, var(--accent-start), var(--accent-end));
+  min-height: 100vh;
+}
+
+/* =========================================================
+   AUTO-SCALING GRID SYSTEM
+========================================================= */
+.grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* =========================================================
+   GLASS MORPHISM CARDS
+========================================================= */
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+
+/* =========================================================
+   STATISTICS CARDS
+========================================================= */
+.stat {
+  text-align: center;
+}
+
+.stat .label {
+  font-size: 0.85rem;
+  opacity: .7;
+}
+
+.stat .value {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+}
+
+/* =========================================================
+   LEAD / DATA CARDS
+========================================================= */
+.lead-card {
+  position: relative;
+}
+
+.lead-card:hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(120deg,
+    transparent,
+    rgba(255,255,255,0.15),
+    transparent);
+  pointer-events: none;
+}
+
+/* =========================================================
+   VERIFICATION BADGES
+========================================================= */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge.success { background: rgba(76,175,80,.25); color: #a5f3a1; }
+.badge.warning { background: rgba(255,152,0,.25); color: #ffd180; }
+.badge.error   { background: rgba(239,83,80,.25); color: #ff9e9e; }
+
+/* =========================================================
+   PROGRESS BARS
+========================================================= */
+.progress {
+  height: 8px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progress .fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--accent-start),
+    var(--accent-end)
+  );
+  transition: width .4s ease;
+}
+
+/* =========================================================
+   EXPORT / ACTION PANELS
+========================================================= */
+.actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.button {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  background: linear-gradient(
+    135deg,
+    var(--accent-start),
+    var(--accent-end)
+  );
+  color: white;
+  cursor: pointer;
+}
+
+.button.secondary {
+  background: rgba(255,255,255,0.12);
+}
+
+/* =========================================================
+   SELF-HEALING UI STATES
+========================================================= */
+.state {
+  text-align: center;
+  padding: var(--space-4);
+}
+
+.state.loading::after {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 32px;
+  margin: 12px auto 0;
+  border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.2);
+  border-top-color: white;
+  animation: spin 1s linear infinite;
+}
+
+.state.error {
+  color: var(--error);
+}
+
+.state.empty {
+  opacity: .6;
+}
+
+.retry {
+  margin-top: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* =========================================================
+   STATUS INDICATORS
+========================================================= */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot.ok { background: var(--success); }
+.dot.warn { background: var(--warning); }
+.dot.fail { background: var(--error); }
+
+/* =========================================================
+   MOBILE-FIRST OPTIMIZATION
+========================================================= */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: var(--space-2);
+  }
+
+  /* Reduced motion for battery efficiency */
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

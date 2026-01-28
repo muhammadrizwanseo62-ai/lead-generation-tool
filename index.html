@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadGen Master Pro - Main Menu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px 0 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .tagline {
+            font-size: 1.3rem;
+            color: #b0e0e6;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #2ecc71;
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        .status-text {
+            font-size: 1rem;
+            color: #a8e6cf;
+        }
+        
+        /* Cards Container */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .card-description {
+            color: #ccc;
+            margin-bottom: 20px;
+            text-align: center;
+            line-height: 1.5;
+            min-height: 60px;
+        }
+        
+        .card-stats {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .card-price {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        .card-button {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: auto;
+            color: white;
+        }
+        
+        .card-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Card Themes */
+        .basic-card {
+            border-top: 5px solid #3498db;
+        }
+        
+        .basic-card .card-icon {
+            color: #3498db;
+        }
+        
+        .basic-card .card-button {
+            background: linear-gradient(90deg, #3498db, #2980b9);
+        }
+        
+        .verified-card {
+            border-top: 5px solid #2ecc71;
+        }
+        
+        .verified-card .card-icon {
+            color: #2ecc71;
+        }
+        
+        .verified-card .card-button {
+            background: linear-gradient(90deg, #2ecc71, #27ae60);
+        }
+        
+        .premium-card {
+            border-top: 5px solid #f1c40f;
+        }
+        
+        .premium-card .card-icon {
+            color: #f1c40f;
+        }
+        
+        .premium-card .card-button {
+            background: linear-gradient(90deg, #f1c40f, #f39c12);
+        }
+        
+        /* Status Panel */
+        .status-panel {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            margin-top: 20px;
+        }
+        
+        .status-panel h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            text-align: center;
+            color: #00c6ff;
+        }
+        
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        
+        .status-icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+        
+        .status-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .status-content p {
+            color: #b0e0e6;
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px 0 20px;
+            color: #88aabb;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 40px;
+        }
+        
+        /* Animation */
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .cards-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .card {
+                padding: 25px 20px;
+            }
+            
+            .status-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-button {
+                padding: 18px; /* Larger touch target for mobile */
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header {
+                padding: 15px 0 30px;
+            }
+            
+            .logo {
+                font-size: 1.8rem;
+            }
+            
+            .status-indicator {
+                padding: 6px 15px;
+            }
+            
+            .status-panel, .card {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Modern Header -->
+        <header class="header">
+            <h1 class="logo">LeadGen Master Pro</h1>
+            <p class="tagline">Generate 5,000+ Leads Daily</p>
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <div class="status-text">System Status: 🟢 ACTIVE | Last Updated: Today 10:30 AM</div>
+            </div>
+        </header>
+        
+        <!-- Mode Cards -->
+        <div class="cards-container">
+            <!-- Card 1 - Basic Mode -->
+            <div class="card basic-card">
+                <div class="card-icon">📞</div>
+                <h2 class="card-title">Basic Leads</h2>
+                <p class="card-description">Name + Phone Only. Ideal for quick outreach campaigns and SMS marketing.</p>
+                <div class="card-stats">1,000-2,000 Leads/Day</div>
+                <div class="card-price">50-100 PKR per lead</div>
+                <button class="card-button">Start Basic Mode</button>
+            </div>
+            
+            <!-- Card 2 - Verified Mode -->
+            <div class="card verified-card">
+                <div class="card-icon">✅</div>
+                <h2 class="card-title">Verified Leads</h2>
+                <p class="card-description">Phone + Email + Address. Perfect for multi-channel marketing campaigns.</p>
+                <div class="card-stats">500-1,000 Leads/Day</div>
+                <div class="card-price">100-200 PKR per lead</div>
+                <button class="card-button">Start Verified Mode</button>
+            </div>
+            
+            <!-- Card 3 - Premium Mode -->
+            <div class="card premium-card">
+                <div class="card-icon">⭐</div>
+                <h2 class="card-title">Premium Leads</h2>
+                <p class="card-description">Complete Business Data including company size, revenue, and decision makers.</p>
+                <div class="card-stats">200-500 Leads/Day</div>
+                <div class="card-price">200-500 PKR per lead</div>
+                <button class="card-button">Start Premium Mode</button>
+            </div>
+        </div>
+        
+        <!-- System Status Panel -->
+        <div class="status-panel">
+            <h2>System Status Panel</h2>
+            <div class="status-grid">
+                <div class="status-item">
+                    <div class="status-icon">🟢</div>
+                    <div class="status-content">
+                        <h3>Auto-scaling Status</h3>
+                        <p>ACTIVE - System automatically scales based on demand</p>
+                    </div>
+                </div>
+                
+                <div class="status-item">
+                    <div class="status-icon">🟢</div>
+                    <div class="status-content">
+                        <h3>Self-healing System</h3>
+                        <p>MONITORING - Automatic issue detection and resolution</p>
+                    </div>
+                </div>
+                
+                <div class="status-item">
+                    <div class="status-icon">🟢</div>
+                    <div class="status-content">
+                        <h3>Verification Engine</h3>
+                        <p>INTERNAL - Real-time lead validation and filtering</p>
+                    </div>
+                </div>
+                
+                <div class="status-item">
+                    <div class="status-icon">🟢</div>
+                    <div class="status-content">
+                        <h3>Mobile Compatibility</h3>
+                        <p>OPTIMIZED - Fully responsive on all mobile devices</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2023 LeadGen Master Pro. All rights reserved.</p>
+            <p>Optimized for Chrome Mobile | v2.5.1</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Add interactivity to buttons
+        document.querySelectorAll('.card-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const cardTitle = this.closest('.card').querySelector('.card-title').textContent;
+                
+                // Visual feedback
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+                
+                // Show alert (in a real app, this would navigate to the mode)
+                alert(`Starting ${cardTitle}...\n\nThis would launch the lead generation interface in a real application.`);
+            });
+        });
+        
+        // Simulate status updates
+        function updateStatus() {
+            const statusDot = document.querySelector('.status-dot');
+            const statusText = document.querySelector('.status-text');
+            
+            // Randomly change status (for demo purposes)
+            const statuses = [
+                { color: '#2ecc71', text: 'System Status: 🟢 ACTIVE | Last Updated: Just now' },
+                { color: '#f1c40f', text: 'System Status: 🟡 PROCESSING | Last Updated: Just now' },
+                { color: '#2ecc71', text: 'System Status: 🟢 ACTIVE | Last Updated: Just now' }
+            ];
+            
+            const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
+            
+            statusDot.style.backgroundColor = randomStatus.color;
+            statusText.textContent = randomStatus.text;
+        }
+        
+        // Update status every 30 seconds (for demo)
+        setInterval(updateStatus, 30000);
+        
+        // Mobile-specific optimizations
+        if ('ontouchstart' in window) {
+            // Add touch-specific classes or styles if needed
+            document.body.classList.add('touch-device');
+        }
+    </script>
+</body>
+</html>
